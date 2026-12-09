@@ -1,7 +1,11 @@
 name: PR Check
 on:
-  - pull_request
-jobs:
+  # - pull_request  cada pull request dispara este workflow
+  push:
+    branches:
+      - main
+    paths:
+      - "api-test/**"
   check:
     runs-on: ubuntu-latest
     defaults:
