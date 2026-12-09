@@ -1,0 +1,17 @@
+name: PR Check
+on:
+  - pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: ./api-test
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        run: npm test
