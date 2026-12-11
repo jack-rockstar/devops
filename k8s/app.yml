@@ -1,0 +1,47 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-api
+  namespace: app
+  labels:
+    app: test-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-api
+  template:
+    metadata:
+      labels:
+        app: test-api
+    spec:
+      containers:
+        - name: test-api
+          image: jacknajarro/test-api:latest
+          resources:
+            limits:
+              memory: "100Mi"
+              cpu: "128m"
+            requests:
+              memory: "100Mi"
+              cpu: "128m"
+          ports:
+            - containerPort: 3000
+---
+# ClusterIp Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: test-api
+  namespace: app
+  labels:
+    app: test-api
+spec:
+  type: ClusterIP
+  selector:
+    app: test-api
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
